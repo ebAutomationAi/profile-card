@@ -78,14 +78,19 @@ body {
 /* Profile Section Structural Layout */
 .status-indicator {
     position: absolute;
-    top: 0;
+    top: -0.5rem;
     right: 0;
     font-size: 0.8rem;
     font-weight: 600;
-    background: var(--card-inner-bg);
-    padding: 0.3rem 0.7rem;
+    background: var(--card-bg);
+    padding: 0.25rem 0.75rem;
     border-radius: 20px;
     border: 1px solid var(--border-color);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
 }
 .pulse-dot {
     display: inline-block;
