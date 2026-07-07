@@ -99,14 +99,17 @@
                                 <button class="btn btn-generate" type="button" id="generate-btn" data-i18n="btn-generate">Generar</button>
                             </div>
                         </div>
-                        <div class="color-picker-container d-flex justify-content-between p-3 mb-3">
-                            <div class="picker-group d-flex align-items-center gap-2">
-                                <label for="qr-color-dark" class="m-0 font-weight-500" data-i18n="label-dark-color">Modulos:</label>
-                                <input type="color" id="qr-color-dark" value="#1a1a2e" aria-label="Color del QR">
-                            </div>
-                            <div class="picker-group d-flex align-items-center gap-2">
-                                <label for="qr-color-light" class="m-0 font-weight-500" data-i18n="label-light-color">Fondo:</label>
-                                <input type="color" id="qr-color-light" value="#ffffff" aria-label="Color de fondo">
+                        <div class="color-picker-container p-3 mb-3">
+                            <p class="picker-description text-center mb-2" data-i18n="picker-desc">Personaliza los colores de tu codigo QR</p>
+                            <div class="d-flex justify-content-between">
+                                <div class="picker-group d-flex align-items-center gap-2">
+                                    <label for="qr-color-dark" class="m-0 font-weight-500" data-i18n="label-dark-color">Modulos:</label>
+                                    <input type="color" id="qr-color-dark" value="#1a1a2e" aria-label="Color del QR">
+                                </div>
+                                <div class="picker-group d-flex align-items-center gap-2">
+                                    <label for="qr-color-light" class="m-0 font-weight-500" data-i18n="label-light-color">Fondo:</label>
+                                    <input type="color" id="qr-color-light" value="#ffffff" aria-label="Color de fondo">
+                                </div>
                             </div>
                         </div>
                         <div class="dynamic-alert p-2 text-center mb-3">
@@ -150,6 +153,7 @@
                 "title": "QR Code Generator",
                 "subtitle": "Genera codigos QR para cualquier URL al instante",
                 "btn-generate": "Generar",
+                "picker-desc": "Personaliza los colores de tu codigo QR",
                 "label-dark-color": "Modulos:",
                 "label-light-color": "Fondo:",
                 "dynamic-tip": "Tip: Usa URLs de redireccion para disponer de un QR dinamico modificable en el futuro.",
@@ -167,6 +171,7 @@
                 "title": "QR Code Generator",
                 "subtitle": "Generate QR codes for any URL instantly",
                 "btn-generate": "Generate",
+                "picker-desc": "Customize your QR code colors",
                 "label-dark-color": "Modules:",
                 "label-light-color": "Background:",
                 "dynamic-tip": "Tip: Use redirect URLs to handle dynamic routing parameters in the future.",
