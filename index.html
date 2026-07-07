@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>QR Code Generator</title>
+    <link rel="shortcut icon" type="image/png" href="img/site-logo.png"/>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-sm-10">
+                <div class="card tool-card">
+                    <div class="text-center mb-4">
+                        <img src="img/site-logo.png" alt="Logo" class="tool-logo">
+                        <h1 class="tool-title">QR Code Generator</h1>
+                        <p class="tool-subtitle">Generate QR codes for any URL instantly</p>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="url" id="url-input" class="form-control form-control-lg" placeholder="Enter your URL here..." autofocus>
+                        <div class="input-group-append">
+                            <button class="btn btn-generate" type="button" id="generate-btn">Generate</button>
+                        </div>
+                    </div>
+
+                    <div id="qr-container" class="qr-container text-center" style="display: none;">
+                        <div id="qrcode"></div>
+                        <button class="btn btn-download mt-3" id="download-btn">Download QR Code</button>
+                    </div>
+
+                    <div id="error-message" class="alert alert-danger text-center" style="display: none;" role="alert">
+                        Please enter a valid URL
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer text-center">
+        <p>&copy; QR Code Generator, <span id="year"></span></p>
+    </footer>
+
+    <script>
+        let qr = null;
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function generateQR() {
+            const input = document.getElementById('url-input');
+            const url = input.value.trim();
+            const errorEl = document.getElementById('error-message');
+            const container = document.getElementById('qr-container');
+
+            if (!url) {
+                errorEl.style.display = 'block';
+                container.style.display = 'none';
+                return;
+            }
+
+            errorEl.style.display = 'none';
+
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            const formattedUrl = url.startsWith('http://') || url.startsWith('https://') ? url : 'https://' + url;
+
+            qr = new QRCode(qrContainer, {
+                text: formattedUrl,
+                width: 256,
+                height: 256,
+                colorDark: '#1a1a2e',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            container.style.display = 'block';
+        }
+
+        document.getElementById('generate-btn').addEventListener('click', generateQR);
+
+        document.getElementById('url-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateQR();
+            }
+        });
+
+        document.getElementById('download-btn').addEventListener('click', function() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } else {
+                const img = document.querySelector('#qrcode img');
+                if (img) {
+                    const link = document.createElement('a');
+                    link.download = 'qrcode.png';
+                    link.href = img.src;
+                    link.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
