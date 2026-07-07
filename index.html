@@ -29,8 +29,9 @@
             <div class="col-lg-5 col-md-10 mb-4">
                 <div class="card tool-card h-100">
                     <div class="profile-header text-center position-relative">
-                        <div class="status-indicator" data-i18n="status-available" title="Disponible para nuevos proyectos">
-                            <span class="pulse-dot"></span> Disponible
+                        <div class="status-indicator" title="Disponible para nuevos proyectos">
+                            <span class="pulse-dot"></span>
+                            <span data-i18n="status-available">Disponible</span>
                         </div>
                         <img src="img/profile.png" alt="Foto de Perfil" class="tool-logo mx-auto d-block">
                         <h2 class="profile-name">Erick Bautista</h2>
@@ -140,7 +141,7 @@
 
         const translations = {
             es: {
-                "status-available": "Disponible para nuevos proyectos",
+                "status-available": "Disponible",
                 "mini-bio": "Especializado en automatizacion de infraestructuras, optimizacion de pipelines CI/CD y despliegue seguro de servicios auto-alojados.",
                 "btn-vcard": "Anadir a Contactos (vCard)",
                 "btn-cv": "Descargar CV (PDF)",
@@ -157,7 +158,7 @@
                 "counter-text": "Codigos QR generados en este navegador:"
             },
             en: {
-                "status-available": "Available for work",
+                "status-available": "Available",
                 "mini-bio": "Specialized in infrastructure automation, CI/CD pipeline optimization, and deployment of secure self-hosted environments.",
                 "btn-vcard": "Add to Contacts (vCard)",
                 "btn-cv": "Download CV (PDF)",
@@ -197,15 +198,10 @@
         langToggle.addEventListener('click', () => {
             currentLang = currentLang === 'es' ? 'en' : 'es';
             langToggle.textContent = currentLang === 'es' ? 'EN' : 'ES';
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
                 if (translations[currentLang][key]) {
-                    const span = element.querySelector('span');
-                    if (span && element.childNodes.length > 1) {
-                        span.textContent = translations[currentLang][key];
-                    } else {
-                        element.textContent = translations[currentLang][key];
-                    }
+                    el.textContent = translations[currentLang][key];
                 }
             });
         });
