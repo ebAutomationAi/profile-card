@@ -60,6 +60,11 @@ body {
 }
 
 /* Card & Component Transformations */
+.card-wrapper {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
 .tool-card {
     background: var(--card-bg);
     border: none;
@@ -73,10 +78,13 @@ body {
 /* Horizontal Layout */
 .profile-row {
     display: flex;
+    flex-wrap: nowrap;
     align-items: stretch;
 }
 
 .profile-left {
+    flex: 0 0 38%;
+    max-width: 38%;
     background: var(--card-inner-bg);
     padding: 2.5rem 1.5rem;
     text-align: center;
@@ -89,6 +97,8 @@ body {
 }
 
 .profile-right {
+    flex: 1 1 auto;
+    min-width: 0;
     padding: 2.5rem;
     display: flex;
     flex-direction: column;
@@ -319,6 +329,8 @@ body {
     }
 
     .profile-left {
+        flex-basis: auto;
+        max-width: 100%;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
         padding: 2rem 1.5rem;
