@@ -37,21 +37,32 @@ body {
     transition: background 0.3s ease;
 }
 
-.container {
+.page-main {
     max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
 }
 
 /* Controls Header Styling */
 .top-controls {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem 1rem 0;
+    display: flex;
+    justify-content: flex-end;
     gap: 0.5rem;
 }
 .btn-control {
     background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.4);
     color: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
     font-weight: 600;
     border-radius: 8px;
     padding: 0.4rem 0.8rem;
+    cursor: pointer;
     transition: all 0.2s;
 }
 .btn-control:hover {
@@ -159,6 +170,13 @@ body {
 }
 
 /* Tech Badges styling */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
 .tech-badge {
     background: var(--card-bg);
     color: var(--text-main);
@@ -169,15 +187,29 @@ body {
     border-radius: 6px;
 }
 
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
 /* Custom Action Buttons */
 .action-buttons {
+    display: flex;
     flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
 }
 .btn-vcard, .btn-cv {
     padding: 0.7rem 1.25rem;
     font-size: 0.9rem;
     font-weight: 600;
+    font-family: inherit;
     border-radius: 10px;
+    cursor: pointer;
     transition: all 0.2s;
     white-space: nowrap;
 }
@@ -206,20 +238,32 @@ body {
 
 /* Portfolio Collapsible Cards */
 .project-card {
-    background: var(--card-inner-bg) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: 10px !important;
+    background: var(--card-inner-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
     overflow: hidden;
 }
-.btn-project-toggle {
+.project-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
     background: transparent;
     border: none;
     color: var(--text-main);
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
 }
-.btn-project-toggle:focus {
-    box-shadow: none;
+.project-toggle-icon {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+}
+.project-toggle[aria-expanded="true"] .project-toggle-icon {
+    transform: rotate(45deg);
 }
 .project-desc {
     font-size: 0.85rem;
@@ -254,17 +298,37 @@ body {
 }
 
 /* Customization Tools Styling */
+.card-tools {
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 2rem;
+}
+
 .color-picker-container {
-    background: var(--card-bg);
+    background: var(--card-inner-bg);
     border-radius: 12px;
     border: 1px solid var(--border-color);
+    padding: 1rem;
     width: 100%;
 }
 
 .picker-description {
     font-size: 0.78rem;
     color: var(--text-muted);
-    margin: 0;
+    text-align: center;
+    margin: 0 0 0.75rem;
+}
+.pickers-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.picker-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
 }
 .picker-group input[type="color"] {
     border: none;
@@ -278,13 +342,17 @@ body {
 .counter-badge {
     font-size: 0.8rem;
     color: var(--text-muted);
+    text-align: center;
     width: 100%;
+    margin-top: 1rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--border-color);
 }
 
-.footer {
+.page-footer {
     margin-top: auto;
     padding: 2rem 0;
+    text-align: center;
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.875rem;
 }
@@ -337,6 +405,10 @@ body {
     }
 
     .profile-right {
+        padding: 1.5rem;
+    }
+
+    .card-tools {
         padding: 1.5rem;
     }
 
