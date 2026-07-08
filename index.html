@@ -73,20 +73,6 @@
                                 &#128196; <span data-i18n="btn-cv">Descargar CV (PDF)</span>
                             </a>
                         </div>
-
-                        <div class="portfolio-accordion" id="portfolioAccordion">
-                            <div class="project-card">
-                                <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-1-body">
-                                    <span class="project-toggle-label">&#128640; <strong data-i18n="proj-1-title">Ecosistema Auto-Alojado</strong></span>
-                                    <span class="project-toggle-icon" aria-hidden="true">+</span>
-                                </button>
-                                <div id="project-1-body" class="project-body" hidden>
-                                    <p class="project-desc" data-i18n="proj-1-desc">
-                                        Infraestructura completa de marcadores automatizados utilizando n8n, Linkwarden y Redis respaldados con LLMs locales.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
                     </section>
                 </div>
 
@@ -112,8 +98,6 @@
                 "mini-bio": "Formador técnico con más de 20 años en IT (desarrollo web, SAP, infraestructura), especializado en educación de adultos, IA generativa y diseño instruccional. Certificado SSCE0110 para la docencia en Formación Profesional.",
                 "btn-vcard": "Anadir a Contactos (vCard)",
                 "btn-cv": "Descargar CV (PDF)",
-                "proj-1-title": "Ecosistema Auto-Alojado",
-                "proj-1-desc": "Infraestructura completa de marcadores automatizados utilizando n8n, Linkwarden y Redis respaldados con LLMs locales.",
                 "counter-text": "Codigos QR generados en este navegador:"
             },
             en: {
@@ -121,8 +105,6 @@
                 "mini-bio": "Technical trainer with 20+ years in IT (web development, SAP, infrastructure), specializing in adult education, generative AI and instructional design. SSCE0110 certified for Vocational Training.",
                 "btn-vcard": "Add to Contacts (vCard)",
                 "btn-cv": "Download CV (PDF)",
-                "proj-1-title": "Self-Hosted Ecosystem",
-                "proj-1-desc": "Full automated bookmark infrastructure using n8n, Linkwarden, and Redis with local open-source LLMs.",
                 "counter-text": "QR codes generated in this browser:"
             }
         };
@@ -154,23 +136,6 @@
                 const key = el.getAttribute('data-i18n');
                 if (translations[currentLang][key]) {
                     el.textContent = translations[currentLang][key];
-                }
-            });
-        });
-
-        // Vanilla accordion
-        document.querySelectorAll('.project-toggle').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('aria-controls');
-                const body = document.getElementById(targetId);
-                if (!body) return;
-                const isOpen = btn.getAttribute('aria-expanded') === 'true';
-                btn.setAttribute('aria-expanded', String(!isOpen));
-                btn.classList.toggle('is-open', !isOpen);
-                if (isOpen) {
-                    body.hidden = true;
-                } else {
-                    body.hidden = false;
                 }
             });
         });
