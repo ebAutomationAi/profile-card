@@ -45,7 +45,6 @@
                             <span class="tech-badge">Moodle</span>
                             <span class="tech-badge">ChatGPT - Claude - Gemini</span>
                             <span class="tech-badge">SAP</span>
-
                         </div>
 
                         <div class="social-links">
@@ -92,19 +91,6 @@
                 </div>
 
                 <div class="card-tools">
-                    <div class="color-picker-container">
-                        <p class="picker-description" data-i18n="picker-desc">Personaliza los colores de tu codigo QR</p>
-                        <div class="pickers-row">
-                            <div class="picker-group">
-                                <label for="qr-color-dark" data-i18n="label-dark-color">Modulos:</label>
-                                <input type="color" id="qr-color-dark" value="#1a1a2e" aria-label="Color del QR">
-                            </div>
-                            <div class="picker-group">
-                                <label for="qr-color-light" data-i18n="label-light-color">Fondo:</label>
-                                <input type="color" id="qr-color-light" value="#ffffff" aria-label="Color de fondo">
-                            </div>
-                        </div>
-                    </div>
                     <div class="counter-badge">
                         &#128202; <span data-i18n="counter-text">Codigos QR generados en este navegador:</span> <strong id="qr-counter-value">0</strong>
                     </div>
@@ -118,7 +104,6 @@
     </footer>
 
     <script>
-        // File: index.html > inline script (full replacement)
         let currentLang = 'es';
 
         const translations = {
@@ -129,9 +114,6 @@
                 "btn-cv": "Descargar CV (PDF)",
                 "proj-1-title": "Ecosistema Auto-Alojado",
                 "proj-1-desc": "Infraestructura completa de marcadores automatizados utilizando n8n, Linkwarden y Redis respaldados con LLMs locales.",
-                "picker-desc": "Personaliza los colores de tu codigo QR",
-                "label-dark-color": "Modulos:",
-                "label-light-color": "Fondo:",
                 "counter-text": "Codigos QR generados en este navegador:"
             },
             en: {
@@ -141,9 +123,6 @@
                 "btn-cv": "Download CV (PDF)",
                 "proj-1-title": "Self-Hosted Ecosystem",
                 "proj-1-desc": "Full automated bookmark infrastructure using n8n, Linkwarden, and Redis with local open-source LLMs.",
-                "picker-desc": "Customize your QR code colors",
-                "label-dark-color": "Modules:",
-                "label-light-color": "Background:",
                 "counter-text": "QR codes generated in this browser:"
             }
         };
@@ -179,7 +158,7 @@
             });
         });
 
-        // Vanilla accordion (replaces Bootstrap collapse)
+        // Vanilla accordion
         document.querySelectorAll('.project-toggle').forEach(btn => {
             btn.addEventListener('click', () => {
                 const targetId = btn.getAttribute('aria-controls');
