@@ -91,8 +91,9 @@ body {
 }
 
 /* 
-   MODIFICACIÓN 1 – Aumento de altura total (~20%)
+   MODIFICACIÓN 1 – Aumento de altura total (~15%)
    Se incrementan los paddings verticales de ambas columnas.
+   Valores ajustados respecto al 20% anterior (ahora más moderados).
 */
 .profile-left {
     flex: 1 1 40%;
@@ -100,9 +101,9 @@ body {
     max-width: 100%;
     background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4e 100%);
     padding: 
-        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.5rem → 1.2rem */
+        clamp(0.9rem, 3vw, 1.8rem)   /* antes: 0.5rem → ahora 0.9rem (15%) */
         clamp(0.5rem, 1.5vw, 0.75rem)
-        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.5rem → 1.2rem */
+        clamp(0.9rem, 3vw, 1.8rem)
         clamp(0.5rem, 1.5vw, 0.75rem);
     text-align: center;
     display: flex;
@@ -120,9 +121,9 @@ body {
     min-width: 240px;
     max-width: 100%;
     padding: 
-        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.75rem → 1.2rem */
+        clamp(0.9rem, 3vw, 1.8rem)   /* antes: 0.75rem → ahora 0.9rem (15%) */
         clamp(0.75rem, 1.5vw, 1.5rem)
-        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.75rem → 1.2rem */
+        clamp(0.9rem, 3vw, 1.8rem)
         clamp(0.75rem, 1.5vw, 1.5rem);
     display: flex;
     flex-direction: column;
@@ -168,8 +169,8 @@ body {
     border: 0.25rem solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
     margin-bottom: 1.5rem;
-    /* MODIFICACIÓN 2 – más margen superior */
-    margin-top: clamp(2rem, 6vw, 4.5rem); /* antes: 1.5rem → 2rem */
+    /* MODIFICACIÓN 2 – margen superior ajustado al 15% */
+    margin-top: clamp(1.7rem, 5.5vw, 3.8rem); /* antes: 1.5rem → ahora 1.7rem */
     flex-shrink: 0;
 }
 
@@ -177,8 +178,8 @@ body {
     font-size: clamp(1rem, 2.5vw, 1.2rem);
     font-weight: 700;
     color: #ffffff;
-    /* MODIFICACIÓN 3 – más margen inferior */
-    margin-bottom: clamp(1.2rem, 3vw, 1.8rem); /* antes: 0.8rem → 1.2rem */
+    /* MODIFICACIÓN 3 – margen inferior ajustado al 15% */
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem); /* antes: 0.8rem → ahora 1rem */
     line-height: 1.1;
 }
 
@@ -186,8 +187,8 @@ body {
     font-size: clamp(0.75rem, 1.5vw, 0.85rem);
     line-height: 1.5;
     color: #d4d4e8;
-    /* MODIFICACIÓN 4 – más margen inferior */
-    margin-bottom: clamp(1.5rem, 3vw, 2.2rem); /* antes: 1rem → 1.5rem */
+    /* MODIFICACIÓN 4 – margen inferior ajustado al 15% */
+    margin-bottom: clamp(1.2rem, 2.8vw, 1.8rem); /* antes: 1rem → ahora 1.2rem */
 }
 
 .mini-bio {
@@ -195,8 +196,8 @@ body {
     line-height: 1.5;
     color: var(--text-main);
     text-align: justify;
-    /* MODIFICACIÓN 5 – más margen superior */
-    margin-top: clamp(2rem, 6vw, 5rem); /* antes: 1rem → 2rem */
+    /* MODIFICACIÓN 5 – margen superior ajustado al 15% */
+    margin-top: clamp(1.5rem, 5vw, 4.5rem); /* antes: 1rem → ahora 1.5rem */
     width: 100%;
     padding: 0 0.5rem;
 }
@@ -262,6 +263,7 @@ body {
 /* 
    MODIFICACIÓN 6 – Fondo del botón "Descargar CV (PDF)"
    Se aplica el mismo estilo que los tech-badge.
+   Esto corrige que antes tuviera el color del fondo del profile-right.
 */
 .btn-cv {
     background: rgba(255, 255, 255, 0.08);
