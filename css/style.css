@@ -95,7 +95,11 @@ body {
     min-width: 240px;           /* punto de “quiebre” para apilar */
     max-width: 100%;
     background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4e 100%);
-    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 1.5vw, 0.75rem);
+    padding: 
+        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.5rem → 1.2rem (top) */
+        clamp(0.5rem, 1.5vw, 0.75rem)
+        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.5rem → 1.2rem (bottom) */
+        clamp(0.5rem, 1.5vw, 0.75rem);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -111,7 +115,11 @@ body {
     flex: 1 1 60%;
     min-width: 240px;
     max-width: 100%;
-    padding: clamp(0.75rem, 2vw, 1rem) clamp(0.75rem, 1.5vw, 1.5rem);
+    padding: 
+        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.75rem → 1.2rem (top) */
+        clamp(0.75rem, 1.5vw, 1.5rem)
+        clamp(1.2rem, 4vw, 2.2rem)   /* antes: 0.75rem → 1.2rem (bottom) */
+        clamp(0.75rem, 1.5vw, 1.5rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -156,7 +164,7 @@ body {
     border: 0.25rem solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
     margin-bottom: 1.5rem;
-    margin-top: clamp(1.5rem, 5vw, 3.25rem);
+    margin-top: clamp(2rem, 6vw, 4.5rem); /* antes: 1.5rem → 2rem */
     flex-shrink: 0;
 }
 
@@ -164,7 +172,8 @@ body {
     font-size: clamp(1rem, 2.5vw, 1.2rem);
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: clamp(0.8rem, 2vw, 1.2rem);
+    /* CAMBIO: aumento el margen inferior para más separación */
+    margin-bottom: clamp(1.2rem, 3vw, 1.8rem); /* antes: 0.8rem → 1.2rem */
     line-height: 1.1;
 }
 
@@ -172,7 +181,8 @@ body {
     font-size: clamp(0.75rem, 1.5vw, 0.85rem);
     line-height: 1.5;
     color: #d4d4e8;
-    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+    /* CAMBIO: aumento el margen inferior para más separación */
+    margin-bottom: clamp(1.5rem, 3vw, 2.2rem); /* antes: 1rem → 1.5rem */
 }
 
 .mini-bio {
@@ -180,7 +190,8 @@ body {
     line-height: 1.5;
     color: var(--text-main);
     text-align: justify;
-    margin-top: clamp(1rem, 4vw, 4rem);
+    /* CAMBIO: aumento el margen superior para bajar el bloque de biografía */
+    margin-top: clamp(2rem, 6vw, 5rem); /* antes: 1rem → 2rem */
     width: 100%;
     padding: 0 0.5rem;
 }
