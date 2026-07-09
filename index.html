@@ -91,12 +91,7 @@
                     </section>
                 </div>
 
-                <div class="card-tools">
-                    <div class="counter-badge">
-                        &#128202; <span data-i18n="counter-text">Codigos QR generados en este navegador:</span> <strong
-                            id="qr-counter-value">0</strong>
-                    </div>
-                </div>
+                <div class="card-tools"></div>
             </article>
         </div>
     </main>
@@ -129,10 +124,7 @@
 
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        let qrCount = parseInt(localStorage.getItem('qr_generated_count')) || 0;
-        document.getElementById('qr-counter-value').textContent = qrCount;
-
-        // Theme toggle
+       // Theme toggle
         const themeToggle = document.getElementById('theme-toggle');
         themeToggle.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
