@@ -41,7 +41,7 @@ body {
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 1rem 0.75rem;
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 1vw, 0.75rem);
 }
 
 /* Controls Header Styling */
@@ -51,14 +51,14 @@ body {
     padding: 0.4rem 0.75rem 0;
     display: flex;
     justify-content: flex-end;
-    gap: 0.4rem;
+    gap: clamp(0.2rem, 0.5vw, 0.4rem);
 }
 .btn-control {
     background: rgba(255, 255, 255, 0.2);
     border: 0.0625rem solid rgba(255, 255, 255, 0.4);
     color: #fff;
     font-family: inherit;
-    font-size: 0.7rem;
+    font-size: clamp(0.6rem, 1vw, 0.7rem);
     font-weight: 600;
     border-radius: 0.375rem;
     padding: 0.25rem 0.5rem;
@@ -83,18 +83,19 @@ body {
     max-height: 90vh;
 }
 
-/* Horizontal Layout */
+/* Horizontal Layout – ahora se apila automáticamente */
 .profile-row {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: stretch;
 }
 
 .profile-left {
-    flex: 0 0 42%;
-    max-width: 42%;
+    flex: 1 1 40%;
+    min-width: 240px;           /* punto de “quiebre” para apilar */
+    max-width: 100%;
     background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4e 100%);
-    padding: 1rem 0.75rem;
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 1.5vw, 0.75rem);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -103,13 +104,14 @@ body {
     position: relative;
     border-right: 0.0625rem solid var(--border-color);
     overflow-y: auto;
+    margin-bottom: 0.5rem;      /* separación cuando se apilan */
 }
 
-
 .profile-right {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 1rem 1.5rem;
+    flex: 1 1 60%;
+    min-width: 240px;
+    max-width: 100%;
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(0.75rem, 1.5vw, 1.5rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -119,9 +121,10 @@ body {
 /* Profile Section Structural Layout */
 .status-indicator {
     position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    font-size: 0.75rem;
+    top: clamp(0.5rem, 2vw, 1.75rem);
+    left: clamp(0.5rem, 1.5vw, 0.75rem);
+    right: auto;
+    font-size: clamp(0.6rem, 1.2vw, 0.75rem);
     font-weight: 600;
     background: rgba(255, 255, 255, 0.1);
     padding: 0.4rem 0.8rem;
@@ -146,38 +149,40 @@ body {
 }
 
 .profile-img {
-    width: 8rem;
-    height: 8rem;
+    width: clamp(6rem, 15vw, 8rem);
+    height: clamp(6rem, 15vw, 8rem);
     border-radius: 50%;
     object-fit: cover;
     border: 0.25rem solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
-    margin-bottom: 0.5rem;
-    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
+    margin-top: clamp(1.5rem, 5vw, 3.25rem);
     flex-shrink: 0;
 }
 
 .profile-name {
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 0.2rem;
+    margin-bottom: clamp(0.8rem, 2vw, 1.2rem);
     line-height: 1.1;
 }
 
 .profile-title {
-    font-size: 0.75rem;
-    line-height: 1.2;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    line-height: 1.5;
     color: #d4d4e8;
-    margin-bottom: 0.5rem;
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .mini-bio {
-    font-size: 0.8rem;
-    line-height: 1.4;
+    font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+    line-height: 1.5;
     color: var(--text-main);
     text-align: justify;
-    margin-bottom: 0.75rem;
+    margin-top: clamp(1rem, 4vw, 4rem);
+    width: 100%;
+    padding: 0 0.5rem;
 }
 
 /* Tech Badges styling */
@@ -194,7 +199,7 @@ body {
     color: #e0e0f0;
     border: 0.0625rem solid rgba(255, 255, 255, 0.15);
     padding: 0.25rem 0.6rem;
-    font-size: 0.65rem;
+    font-size: clamp(0.55rem, 1vw, 0.65rem);
     font-weight: 500;
     border-radius: 0.375rem;
     transition: all 0.2s;
@@ -208,36 +213,40 @@ body {
 
 .social-links {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 0.75rem;
     margin-top: 0.5rem;
 }
 
-/* Custom Action Buttons */
+/* Custom Action Buttons – ahora se apilan si no hay espacio */
 .action-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
     justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0.75rem 0;
 }
-.btn-vcard, .btn-cv {
+.btn-vcard,
+.btn-cv {
+    flex: 1 1 auto;
+    min-width: 100px;
     padding: 0.5rem 1rem;
-    font-size: 0.8rem;
+    font-size: clamp(0.7rem, 1.2vw, 0.8rem);
     font-weight: 600;
     font-family: inherit;
     border-radius: 0.625rem;
     cursor: pointer;
     transition: all 0.2s;
     white-space: nowrap;
-    flex: 0 0 auto;
 }
 
 /* Social Icon Matrices */
 .social-icon {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: clamp(1.2rem, 2vw, 1.5rem);
+    height: clamp(1.2rem, 2vw, 1.5rem);
     fill: #b0b0d0;
     transition: all 0.2s;
     flex-shrink: 0;
@@ -259,11 +268,10 @@ body {
     color: inherit;
 }
 
-
 /* Customization Tools Styling */
 .card-tools {
     border-top: 0.0625rem solid var(--border-color);
-    padding: 0.75rem 1.5rem;
+    padding: clamp(0.5rem, 1vw, 0.75rem) clamp(0.75rem, 1.5vw, 1.5rem);
     background: var(--card-inner-bg);
 }
 
@@ -280,7 +288,7 @@ body {
 
 .page-footer {
     margin-top: auto;
-    padding: 1rem 0;
+    padding: 0.5rem 0;
     text-align: center;
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.75rem;
@@ -298,7 +306,7 @@ body {
     font-size: 0.8rem;
     font-weight: 600;
     font-family: 'Inter', sans-serif;
-    box-shadow: 0 0.625rem 1.875rem rgba(0,0,0,0.3);
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.3);
     border: 0.0625rem solid var(--border-color);
     opacity: 0;
     transition: all 0.3s ease;
@@ -316,58 +324,4 @@ body {
     0% { transform: scale(0.9); opacity: 0.6; }
     50% { transform: scale(1.2); opacity: 1; }
     100% { transform: scale(0.9); opacity: 0.6; }
-}
-
-@media (max-width: 991px) {
-    .profile-left {
-        flex: 0 0 45%;
-        max-width: 45%;
-        padding: 0.9rem 0.7rem;
-    }
-
-    .profile-right {
-        padding: 0.9rem 1.25rem;
-    }
-}
-
-@media (max-width: 767px) {
-    body { padding: 0.3rem; }
-
-    .profile-row {
-        flex-direction: column;
-        max-height: none;
-    }
-
-    .profile-left {
-        flex-basis: auto;
-        max-width: 100%;
-        border-right: none;
-        border-bottom: 0.0625rem solid var(--border-color);
-        padding: 1rem;
-        overflow-y: auto;
-    }
-
-    .profile-right {
-        padding: 1rem;
-        overflow-y: auto;
-    }
-
-    .card-tools {
-        padding: 0.75rem 1rem;
-    }
-
-    .action-buttons {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .btn-vcard, .btn-cv {
-        width: 100%;
-        text-align: center;
-    }
-
-    .status-indicator {
-        top: 0.375rem;
-        right: 0.375rem;
-    }
 }
