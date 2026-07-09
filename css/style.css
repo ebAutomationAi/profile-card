@@ -194,11 +194,13 @@ body {
     line-height: 1.4; /* Aumentado para mejor legibilidad */
     color: #d4d4e8;
     margin-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
-    white-space: normal; /* PERMITE SALTO DE LÍNEA - CORRECCIÓN PRINCIPAL */
+    white-space: normal !important; /* PERMITE SALTO DE LÍNEA - CORRECCIÓN PRINCIPAL */
     word-break: break-word; /* Evita desbordamiento en palabras largas */
     max-width: 100%; /* Asegura que no se salga del contenedor */
     padding: 0 0.5rem; /* Pequeño padding lateral */
     text-align: center;
+    overflow-wrap: break-word; /* Alternativa a word-break para mejor compatibilidad */
+
 }
 
 .mini-bio {
