@@ -183,12 +183,22 @@ body {
     line-height: 1.1;
 }
 
+/* 
+   MODIFICACIÓN 7 – Corrección para el título en inglés
+   - Se permite salto de línea (white-space: normal)
+   - Se reduce ligeramente el tamaño de fuente
+   - Se añade padding lateral y word-break para evitar desbordamiento
+*/
 .profile-title {
-    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-    line-height: 1.5;
+    font-size: clamp(0.7rem, 1.2vw, 0.8rem); /* Reducido para mejor ajuste */
+    line-height: 1.4; /* Aumentado para mejor legibilidad */
     color: #d4d4e8;
-    /* MODIFICACIÓN 4 – margen inferior ajustado al 15% */
-    margin-bottom: clamp(1.2rem, 2.8vw, 1.8rem); /* antes: 1rem → ahora 1.2rem */
+    margin-bottom: clamp(1.2rem, 2.8vw, 1.8rem);
+    white-space: normal; /* PERMITE SALTO DE LÍNEA - CORRECCIÓN PRINCIPAL */
+    word-break: break-word; /* Evita desbordamiento en palabras largas */
+    max-width: 100%; /* Asegura que no se salga del contenedor */
+    padding: 0 0.5rem; /* Pequeño padding lateral */
+    text-align: center;
 }
 
 .mini-bio {
