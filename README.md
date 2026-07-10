@@ -1,61 +1,210 @@
-# Personal Website Template
+# profile-card
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-g.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![LLaMA](https://img.shields.io/badge/Live_Demo-zchin-FFB000.svg?style=flat-square)](https://zhiyichin.github.io)
+Tarjeta de presentación profesional personal — minimalista, responsiva y configurable mediante `config.json`.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-While building my own academic website, I spent countless hours looking at other researchers' websites and learning from their designs. After finally getting mine to a place I was happy with, I thought it might be helpful to share my template with others who might be on the same journey.
+## Descripción
 
-This is a simple template built with HTML, CSS, and Bootstrap 4 that I use for my own website. It's designed to be easy to customize and includes sections for the things most academics need - publications, projects, and other work. If you're looking to create your own academic website, feel free to use this as a starting point and modify it to better suit your needs.
+Sitio estático HTML/CSS publicado en GitHub Pages. Contiene:
 
-![Website Preview](img/website-preview.png)
+- **Perfil profesional** con foto, nombre, título y bio
+- **Links directos** a LinkedIn, GitHub y email (copiable)
+- **Botones de acción:** descargar vCard + CV en PDF
+- **Multiidioma** (español / inglés)
+- **Modo oscuro/claro** con persistencia en `localStorage`
 
-## Getting Started
+**Todos los datos personales se cargan desde `config.json`** — el repo permanece público sin exponer credenciales.
 
-1. Click the **"Use this template"** button at the top of this repository
-2. Clone your new repository to your local machine
-3. Customize the template with your information:
-   - Update `index.html` with your personal information
-   - Replace `img/profile.png` with your profile picture
-   - Replace `img/site-logo.png` with your website logo
-   - Modify the content in each section according to your needs -> replace the placeholder image with your actual image
-   - Update social media links and icons
-  
-## Customization Guide
+## Inicio rápido
 
-### Basic Information
-- Update the `<title>` and meta tags in `<head>` section
-- Replace profile information in the header section
-- Update email address and social media links
+### 1. Clonar o usar como plantilla
 
-### Sections
-- **Publications**: Add your publications following the existing card format
-- **Projects**: Showcase your projects using the provided template structure
-- **Honors**: List your achievements and awards
-- **Recent News**: Keep the section updated with your latest activities
-- **Miscellany**: Add personal interests or additional information
+```bash
+git clone https://github.com/ebAutomationAi/profile-card.git
+cd profile-card
+```
 
-### Styling
-- Main styling is controlled by `css/style.css`
-    - the main color theme is in purple, you can change the color in the CSS file
-    - if you do not like the font, you can change it too
-- Bootstrap classes can be modified for layout adjustments
-- Font Awesome 6 icons are used for social media and other icons: [[search for icons](https://fontawesome.com/search)] [[style your icon]([text](https://docs.fontawesome.com/))]
+### 2. Crear `config.json` (local)
 
-## Live Demo
+Copia `config.example.json` y completa con tus datos:
 
-Visit [https://zhiyichin.github.io/](https://zhiyichin.github.io/) to see the template in action.
+```bash
+cp config.example.json config.json
+```
 
-## Credits
+Edita `config.json`:
 
-This template is inspired by and adapted from various academic personal websites. Special acknowledgment to:
-- Nelson Liu's [personal website](https://nelsonliu.me/) and [source code](https://github.com/nelson-liu/website)
-- Yung-Sung Chuang's [personal website](https://people.csail.mit.edu/yungsung/)
-- Ethan Perez's [personal website](https://ethanperez.net/)
+```json
 
-## Contributing
+{
+  "profile": {
+    "name": "Tu Nombre",
+    "email": "tu@email.com",
+    "phone": "+34 XXX XXX XXX",
+    "title": "Tu Título Profesional",
+    "linkedin": "https://www.linkedin.com/in/tu-perfil/",
+    "github": "https://github.com/tu-usuario",
+    "profileImg": "https://github.com/tu-usuario/profile-card/releases/download/v1.0-assets/photo.png",
+    "cvPdf": "https://github.com/tu-usuario/profile-card/releases/download/v1.0-assets/cv.pdf"
+  }
+}
+```
 
-Feel free to submit issues and enhancement requests! If you find this template useful, please consider:
-1. Giving a ⭐ to this repository
-2. Keeping the attribution in the footer
-3. Sharing it with others who might benefit from it
+### 3. Preparar binarios (foto + CV)
+
+- **Foto:** PNG/JPG, ~200x200px
+- **CV:** PDF
+
+**No los commits al repo.** En su lugar, súbelos a GitHub Releases:
+
+1. Ve a *Releases* → *Create a new release*
+2. **Tag:** `v1.0-assets`
+3. **Title:** `Assets v1.0`
+4. **Attach files:** sube `photo.png` + `cv.pdf`
+5. **Publish release**
+
+Copiar URLs de descarga y actualizar `config.json` con ellas.
+
+### 4. GitHub Pages
+
+1. Ve a *Settings* → *Pages*
+2. **Source:** Deploy from a branch
+3. **Branch:** `main` (o la que uses)
+4. **Folder:** `/ (root)`
+5. Guarda
+
+Sitio disponible en: `https://tu-usuario.github.io/profile-card/`
+
+### 5. Push
+
+```bash
+git add .
+git commit -m "Initial profile-card setup"
+git push origin main
+```
+
+## Estructura de archivos
+
+profile-card/
+├── index.html              # Página principal (NO editar datos personales aquí)
+├── config.json             # TUS DATOS (local, en .gitignore, PRIVADO)
+├── config.example.json     # Plantilla pública (editar esto para mostrar estructura)
+├── css/
+│   └── style.css           # Estilos
+├── .gitignore              # Excluye config.json, img/, docs/
+├── LICENSE
+└── README.md
+
+## Configuración
+
+### `config.json` (local, no tracked)
+
+Contiene tus datos personales:
+
+- Email
+- Teléfono
+- URLs de redes sociales
+- URL de foto (desde Releases)
+- URL de CV (desde Releases)
+
+**Nunca hagas push de este archivo.** Está en `.gitignore`.
+
+### `config.example.json` (plantilla pública)
+
+Muestra la estructura esperada. Úsalo como referencia.
+
+### Datos que puedes editar en el repo
+
+- **Textos traducibles:** edita `index.html`, sección `translations` (es/en)
+- **Tech badges:** edita los `<span class="tech-badge">` en `index.html`
+- **Bio en múltiples idiomas:** en el objeto `translations`
+
+## Personalización
+
+### Cambiar idioma por defecto
+
+En `index.html`, línea con `let currentLang = 'es';`:
+
+```javascript
+let currentLang = 'en'; // Cambiar a inglés
+```
+
+### Modificar colores / tema
+
+Edita `css/style.css`. Variables CSS disponibles:
+
+```css
+:root {
+    --color-primary: #6366f1;
+    --color-text: #1f2937;
+    /* ... más variables */
+}
+```
+
+### Añadir más idiomas
+
+Edita el objeto `translations` en `index.html`:
+
+```javascript
+const translations = {
+    es: { /* ... */ },
+    en: { /* ... */ },
+    fr: { "status-available": "Disponible", /* ... */ } // Nuevo idioma
+};
+```
+
+## Seguridad
+
+✅ **Datos públicos:** repo público, no contiene credenciales  
+✅ **Datos privados:** `config.json` en `.gitignore`  
+✅ **Binarios:** almacenados en Releases, no en el árbol de código  
+✅ **Versionado:** historial Git limpio, sin secretos  
+
+**Checklist antes de hacer push:**
+
+- [ ] `config.json` NOT staged (debe estar en `.gitignore`)
+- [ ] Foto local NOT en `img/` (referencia desde Releases)
+- [ ] CV local NOT en `docs/` (referencia desde Releases)
+
+## Despliegue
+
+GitHub Pages se actualiza automáticamente al hacer push a `main` (o la rama configurada). Cambios visibles en ~1-2 minutos.
+
+## Funcionalidades
+
+### Botón vCard
+
+Descarga un archivo `.vcf` con tus datos de contacto (abre en Contacts/Outlook).
+
+### Copiar email
+
+Click en el icono de sobre → copia email al portapapeles.
+
+### Descargar CV
+
+Link directo a tu PDF en Releases.
+
+### Multiidioma
+
+Toggle EN/ES en la esquina superior derecha.
+
+### Modo oscuro
+
+Toggle 🌙/☀️ en la esquina superior derecha. Se guarda en `localStorage`.
+
+## Créditos
+
+Template original basado en plantillas académicas. Adaptado y refactorizado para:
+
+- Seguridad (datos privados separados)
+- Portabilidad (GitHub Pages)
+- Mantenibilidad (configuración externa)
+
+## Licencia
+
+MIT — Úsalo libremente, da crédito si lo deseas.
+
+---
+
+**¿Preguntas o problemas?** Abre un issue o contacta en LinkedIn.

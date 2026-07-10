@@ -1,0 +1,12 @@
+{
+    "profile": {
+      "name": "Tu Nombre",
+      "email": "tu@email.com",
+      "phone": "+34 XXX XXX XXX",
+      "title": "Tu Título Profesional",
+      "linkedin": "https://www.linkedin.com/in/...",
+      "github": "https://github.com/...",
+      "profileImg": "https://github.com/.../releases/download/v1.0-assets/...",
+      "cvPdf": "https://github.com/.../releases/download/v1.0-assets/..."
+    }
+  }
