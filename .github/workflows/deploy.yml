@@ -1,0 +1,59 @@
+# File: .github/workflows/deploy.yml (new)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate config.json from secrets
+        run: |
+          cat > config.json << EOF
+          {
+            "profile": {
+              "name": "${{ secrets.PROFILE_NAME }}",
+              "email": "${{ secrets.PROFILE_EMAIL }}",
+              "phone": "${{ secrets.PROFILE_PHONE }}",
+              "title": "${{ secrets.PROFILE_TITLE }}",
+              "linkedin": "${{ secrets.PROFILE_LINKEDIN }}",
+              "github": "${{ secrets.PROFILE_GITHUB }}",
+              "profileImg": "${{ secrets.PROFILE_IMG }}",
+              "cvPdf": "${{ secrets.PROFILE_CV }}"
+            }
+          }
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
