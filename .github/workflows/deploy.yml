@@ -23,18 +23,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate config.json from secrets
+        env:
+          PROFILE_NAME: ${{ secrets.PROFILE_NAME }}
+          PROFILE_EMAIL: ${{ secrets.PROFILE_EMAIL }}
+          PROFILE_PHONE: ${{ secrets.PROFILE_PHONE }}
+          PROFILE_TITLE: ${{ secrets.PROFILE_TITLE }}
+          PROFILE_LINKEDIN: ${{ secrets.PROFILE_LINKEDIN }}
+          PROFILE_GITHUB: ${{ secrets.PROFILE_GITHUB }}
+          PROFILE_IMG: ${{ secrets.PROFILE_IMG }}
+          PROFILE_CV: ${{ secrets.PROFILE_CV }}
         run: |
           cat > config.json << EOF
           {
             "profile": {
-              "name": "${{ secrets.PROFILE_NAME }}",
-              "email": "${{ secrets.PROFILE_EMAIL }}",
-              "phone": "${{ secrets.PROFILE_PHONE }}",
-              "title": "${{ secrets.PROFILE_TITLE }}",
-              "linkedin": "${{ secrets.PROFILE_LINKEDIN }}",
-              "github": "${{ secrets.PROFILE_GITHUB }}",
-              "profileImg": "${{ secrets.PROFILE_IMG }}",
-              "cvPdf": "${{ secrets.PROFILE_CV }}"
+              "name": "$PROFILE_NAME",
+              "email": "$PROFILE_EMAIL",
+              "phone": "$PROFILE_PHONE",
+              "title": "$PROFILE_TITLE",
+              "linkedin": "$PROFILE_LINKEDIN",
+              "github": "$PROFILE_GITHUB",
+              "profileImg": "$PROFILE_IMG",
+              "cvPdf": "$PROFILE_CV"
             }
           }
           EOF
