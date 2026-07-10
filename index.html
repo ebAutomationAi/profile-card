@@ -68,12 +68,20 @@
                                         d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                                 </svg>
                             </button>
+                            <button id="phone-btn" class="btn-email-icon" aria-label="Copiar teléfono">
+                                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                                </svg>
+                            </button>
                         </div>
                     </aside>
 
                     <section class="profile-right">
                         <p class="mini-bio" data-i18n="mini-bio">
-                            Formador técnico con 20+ años en IT. Especializado en programación, IA generativa y automatización para adultos en entornos presenciales, online e híbridos. Certificado SSCE0110 para la docencia en Formación Profesional.
+                            Formador técnico con 20+ años en IT. Especializado en programación, IA generativa y
+                            automatización para adultos en entornos presenciales, online e híbridos. Certificado
+                            SSCE0110 para la docencia en Formación Profesional.
                         </p>
 
                         <div class="action-buttons">
@@ -112,7 +120,7 @@
                 document.getElementById('profile-img').src = config.profile.profileImg;
                 document.getElementById('profile-name').textContent = config.profile.name;
                 document.getElementById('profile-title').textContent = config.profile.title;
-                
+
                 // Links
                 document.getElementById('linkedin-link').href = config.profile.linkedin;
                 document.getElementById('github-link').href = config.profile.github;
@@ -127,18 +135,13 @@
             es: {
                 "status-available": "Disponible",
                 "profile-title": "Formador en Programación y Automatización con IA | Certificado de Profesionalidad",
-                "mini-bio": "Formador técnico con más de 20 años en IT (desarrollo web, SAP, infraestructura), especializado en educación de adultos, IA generativa y diseño instruccional. Certificado SSCE0110 para la docencia en Formación Profesional.",
-                "btn-vcard": "Anadir a Contactos (vCard)",
-                "btn-cv": "Descargar CV (PDF)",
-                "counter-text": "Codigos QR generados en este navegador:"
+                "mini-bio": "Formador IT certificado (SSCE0110 · IFCD0210 · IFCD0110) con más de 20 años en tecnología, gestión IT y formación corporativa. Especializado en IA Generativa, orquestación de agentes con MCP, automatización con Python, Node.js y Docker. Diseño e imparto programas prácticos para ciclos FP (DAW, DAM, ASIR, SMR) y formación FUNDAE en entornos presenciales, online e híbridos. Proyectos propios en producción: MCP-Gateway (puente HTTP/SSE para agentes IA cloud) y Curator (pipeline de curación con Gemini + Groq).",
             },
             en: {
                 "status-available": "Available",
                 "profile-title": "Trainer in Programming and AI Automation | Professional Certificate",
-                "mini-bio": "Technical trainer with 20+ years in IT (web development, SAP, infrastructure), specializing in adult education, generative AI and instructional design. SSCE0110 certified for Vocational Training.",
-                "btn-vcard": "Add to Contacts (vCard)",
-                "btn-cv": "Download CV (PDF)",
-                "counter-text": "QR codes generated in this browser:"
+                "mini-bio": "Certified IT trainer (SSCE0110 · IFCD0210 · IFCD0110) with 20+ years across IT management, web development, SAP and corporate training. Specialized in Generative AI, MCP agent orchestration, and process automation with Python, Node.js and Docker. Designer and instructor of hands-on programs for FP cycles (DAW, DAM, ASIR, SMR) and FUNDAE corporate training — in-person, online and hybrid. Author of production AI tools: MCP-Gateway (HTTP/SSE bridge for cloud AI agents) and Curator (curation pipeline with Gemini + Groq backend).",
+
             }
         };
 
@@ -215,6 +218,23 @@
                 setTimeout(() => toast.classList.remove('show'), 2000);
             }).catch(() => {
                 window.location.href = 'mailto:' + email;
+            });
+        });
+
+        // Phone copy
+        document.getElementById('phone-btn').addEventListener('click', function () {
+            if (!config.profile) {
+                alert('Config no disponible');
+                return;
+            }
+            const phone = config.profile.phone;
+            navigator.clipboard.writeText(phone).then(() => {
+                const toast = document.getElementById('toast-email');
+                toast.textContent = currentLang === 'es' ? 'Teléfono copiado!' : 'Phone copied!';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            }).catch(() => {
+                window.location.href = 'tel:' + phone;
             });
         });
 
