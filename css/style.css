@@ -222,9 +222,10 @@ body {
     line-height: 1.5;
     color: var(--text-main);
     text-align: justify;
-    margin-top: clamp(1.5rem, 5vw, 4.5rem); /* antes: 1rem → ahora 1.5rem (15%) */
+    margin-top: clamp(1.5rem, 5vw, 4.5rem);
     width: 100%;
     padding: 0 0.5rem;
+    min-height: 8rem;
 }
 
 /* Tech Badges styling */

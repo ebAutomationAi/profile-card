@@ -5,13 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>QR Code Generator & Professional Portfolio</title>
+    <title>Enrico Bonometti · Formador IT &amp; AI Automation</title>
     <meta name="description"
-        content="Generador instantáneo de códigos QR personalizables y tarjeta de presentación profesional orientada a desarrollo de software y DevOps.">
-    <meta name="keywords" content="QR Generator, Portfolio, vCard, DevOps, Automation, Resume, Docker">
+    content="Formador IT certificado con 20+ años en tecnología. Especializado en IA Generativa, orquestación de agentes MCP y automatización con Python, Node.js y Docker.">
+    <meta name="keywords" content="Formador IT, IA Generativa, MCP, Automatización, Docker, Node.js, FP, DAW, DAM, ASIR, Barcelona">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="QR Code Generator & Professional Portfolio">
-    <meta property="og:description" content="Genera códigos QR personalizados y descarga mi contacto profesional.">
+    <meta property="og:title" content="Enrico Bonometti · Formador IT &amp; AI Automation">    <meta property="og:description" content="Formador IT certificado con 20+ años en tecnología. Especializado en IA Generativa, orquestación de agentes MCP y automatización.">
     <meta property="og:type" content="website">
     <link rel="shortcut icon" type="image/png" href="img/site-logo.png" />
     <link rel="stylesheet" href="css/style.css">
@@ -86,7 +85,7 @@
 
                         <div class="action-buttons">
                             <button id="vcard-btn" class="btn btn-vcard" aria-label="Descargar vCard">
-                                &#128194; <span data-i18n="btn-vcard">Anadir a Contactos (vCard)</span>
+                                &#128194; <span data-i18n="btn-vcard">Añadir a Contactos (vCard)</span>
                             </button>
                             <a id="cv-link" download class="btn btn-cv" aria-label="Descargar CV">
                                 &#128196; <span data-i18n="btn-cv">Descargar CV (PDF)</span>
@@ -140,7 +139,7 @@
             en: {
                 "status-available": "Available",
                 "profile-title": "Trainer in Programming and AI Automation | Professional Certificate",
-                "mini-bio": "Certified IT trainer (SSCE0110 · IFCD0210 · IFCD0110) with 20+ years across IT management, web development, SAP and corporate training. Specialized in Generative AI, MCP agent orchestration, and process automation with Python, Node.js and Docker. Designer and instructor of hands-on programs for FP cycles (DAW, DAM, ASIR, SMR) and FUNDAE corporate training — in-person, online and hybrid. Author of production AI tools: MCP-Gateway (HTTP/SSE bridge for cloud AI agents) and Curator (curation pipeline with Gemini + Groq backend).",
+                "mini-bio": "Certified IT trainer (SSCE0110 · IFCD0210 · IFCD0110) with 20+ years in IT and corporate training. Specialized in Generative AI, MCP agent orchestration, and automation with Python, Node.js and Docker. Programs for FP cycles (DAW, DAM, ASIR, SMR) and FUNDAE training. Author of MCP-Gateway and Curator — production AI tools.",
 
             }
         };
@@ -197,7 +196,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = "contacto_developer.vcf";
+            a.download = "enrico_bonometti.vcf";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
