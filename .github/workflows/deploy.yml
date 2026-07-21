@@ -1,4 +1,4 @@
-# File: .github/workflows/deploy.yml (new)
+# File: .github/workflows/deploy.yml (full replacement)
 name: Deploy to GitHub Pages
 
 on:
@@ -22,6 +22,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install jq
+        run: sudo apt-get install -y jq
+
       - name: Generate config.json from secrets
         env:
           PROFILE_NAME: ${{ secrets.PROFILE_NAME }}
@@ -33,20 +36,16 @@ jobs:
           PROFILE_IMG: ${{ secrets.PROFILE_IMG }}
           PROFILE_CV: ${{ secrets.PROFILE_CV }}
         run: |
-          cat > config.json << EOF
-          {
-            "profile": {
-              "name": "$PROFILE_NAME",
-              "email": "$PROFILE_EMAIL",
-              "phone": "$PROFILE_PHONE",
-              "title": "$PROFILE_TITLE",
-              "linkedin": "$PROFILE_LINKEDIN",
-              "github": "$PROFILE_GITHUB",
-              "profileImg": "$PROFILE_IMG",
-              "cvPdf": "$PROFILE_CV"
-            }
-          }
-          EOF
+          jq -n \
+            --arg name "$PROFILE_NAME" \
+            --arg email "$PROFILE_EMAIL" \
+            --arg phone "$PROFILE_PHONE" \
+            --arg title "$PROFILE_TITLE" \
+            --arg linkedin "$PROFILE_LINKEDIN" \
+            --arg github "$PROFILE_GITHUB" \
+            --arg img "$PROFILE_IMG" \
+            --arg cv "$PROFILE_CV" \
+            '{profile: {name: $name, email: $email, phone: $phone, title: $title, linkedin: $linkedin, github: $github, profileImg: $img, cvPdf: $cv}}' > config.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
