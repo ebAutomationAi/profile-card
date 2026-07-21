@@ -5,15 +5,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Enrico Bonometti · Formador IT &amp; AI Automation</title>
+    <title>Enrico Bonometti · Formador IT &amp; Orquestador de Agentes IA</title>
     <meta name="description"
-        content="Formador IT certificado con 20+ años en tecnología. Especializado en IA Generativa, orquestación de agentes MCP y automatización con Python, Node.js y Docker.">
+        content="Formador IT y orquestador de sistemas de agentes IA con 20+ años en tecnología. Especializado en MCP Protocol, LLMs, n8n y automatización. Habilitado SSCE0110. Barcelona.">
     <meta name="keywords"
-        content="Formador IT, IA Generativa, MCP, Automatización, Docker, Node.js, FP, DAW, DAM, ASIR, Barcelona">
+        content="Formador IT, Orquestador Agentes IA, MCP Protocol, LLMs, n8n, IA Generativa, Automatización, Docker, Node.js, FP, DAW, DAM, ASIR, Barcelona">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Enrico Bonometti · Formador IT &amp; AI Automation">
+    <meta property="og:title" content="Enrico Bonometti · Formador IT &amp; Orquestador de Agentes IA">
     <meta property="og:description"
-        content="Formador IT certificado con 20+ años en tecnología. Especializado en IA Generativa, orquestación de agentes MCP y automatización.">
+        content="Formador IT y orquestador de sistemas de agentes IA con 20+ años en tecnología. MCP Protocol · LLMs · n8n · Habilitado SSCE0110 · Barcelona.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ebautomationai.github.io/profile-card/" />
     <meta property="og:image" content="https://ebautomationai.github.io/profile-card/img/site-logo.png" />
@@ -44,13 +44,13 @@
                         <p class="profile-title" id="profile-title" data-i18n="profile-title"></p>
 
                         <div class="tech-stack">
+                            <span class="tech-badge">MCP Protocol</span>
+                            <span class="tech-badge">LLMs · n8n</span>
                             <span class="tech-badge">Docker</span>
-                            <span class="tech-badge">Node.js</span>
-                            <span class="tech-badge">PHP - JS - HTML/CSS</span>
-                            <span class="tech-badge">Git</span>
-                            <span class="tech-badge">Moodle</span>
-                            <span class="tech-badge">ChatGPT - Claude - Gemini</span>
-                            <span class="tech-badge">SAP</span>
+                            <span class="tech-badge">Node.js · Python</span>
+                            <span class="tech-badge">JS · PHP · HTML/CSS</span>
+                            <span class="tech-badge">Git · Linux</span>
+                            <span class="tech-badge">Moodle · SAP</span>
                         </div>
 
                         <div class="social-links">
@@ -83,9 +83,8 @@
 
                     <section class="profile-right">
                         <p class="mini-bio" data-i18n="mini-bio">
-                            Técnico IT con más de 20 años de experiencia real en desarrollo web, SAP e infraestructura. 
-                            Habilitado oficialmente para impartir formación FP y FUNDAE (SSCE0110 · IFCD0210 · IFCD0110). 
-                            Especializado en IA Generativa, orquestación de agentes MCP y automatización con Python, Node.js y Docker.
+                            Técnico IT con más de 20 años de experiencia real en el stack que enseño — y ahora también orquestador de sistemas de agentes IA para desarrollos web, infraestructuras y automatizaciones.
+                            Habilitado oficialmente para impartir formación FP y FUNDAE (SSCE0110 · IFCD0210 · IFCD0110).
                         </p>
 
                         <div class="projects-section">
@@ -101,6 +100,11 @@
                                     class="project-name">Curator</a>
                                 <p class="project-desc" data-i18n="project-curator">Pipeline de curación de contenidos:
                                     URL por Telegram → resumen IA → Karakeep. Gemini + Groq + Docker.</p>
+                            </div>
+                            <div class="project-item">
+                                <a href="https://docence.eu" target="_blank" rel="noopener"
+                                    class="project-name">Docen-Ce</a>
+                                <p class="project-desc" data-i18n="project-docence">Automatización de gestión documental para formadores FP. MVP de acceso libre — sin registro, sin instalación. Resuelto en menos de 60 segundos.</p>
                             </div>
                         </div>
 
@@ -136,12 +140,9 @@
         // 2. APLICAR CONFIG AL DOM
         function applyConfig() {
             if (config.profile) {
-                // Datos de perfil
                 document.getElementById('profile-img').src = config.profile.profileImg;
                 document.getElementById('profile-name').textContent = config.profile.name;
                 document.getElementById('profile-title').textContent = config.profile.title;
-
-                // Links
                 document.getElementById('linkedin-link').href = config.profile.linkedin;
                 document.getElementById('github-link').href = config.profile.github;
                 document.getElementById('cv-link').href = config.profile.cvPdf;
@@ -154,16 +155,20 @@
         const translations = {
             es: {
                 "status-available": "Disponible",
-                "profile-title": "Técnico IT Senior | Formador habilitado SSCE0110 · IFCD0210 | Generative AI · MCP · Python · Docker",
+                "profile-title": "Formador IT & Orquestador de Agentes IA · FP Informática (DAW·DAM·ASIR) + Corporate Training · MCP · LLMs · n8n · SSCE0110 · Barcelona",
                 "project-mcp": "Puente HTTP/SSE genérico para conectar cualquier servidor MCP vía red. Docker + Node.js + CI/CD.",
                 "project-curator": "Pipeline de curación de contenidos: URL por Telegram → resumen IA → Karakeep. Gemini + Groq + Docker.",
-                "mini-bio": "Técnico IT con más de 20 años de experiencia real en desarrollo web, SAP e infraestructura. Habilitado oficialmente para impartir formación FP y FUNDAE (SSCE0110 · IFCD0210 · IFCD0110). Especializado en IA Generativa, orquestación de agentes MCP y automatización con Python, Node.js y Docker. Proyectos propios en producción: MCP-Gateway (puente HTTP/SSE para agentes IA cloud) y Curator (pipeline de curación con Gemini + Groq).",            },
+                "project-docence": "Automatización de gestión documental para formadores FP. MVP de acceso libre — sin registro, sin instalación. Resuelto en menos de 60 segundos.",
+                "mini-bio": "Técnico IT con más de 20 años de experiencia real en el stack que enseño — y ahora también orquestador de sistemas de agentes IA para desarrollos web, infraestructuras y automatizaciones. Habilitado oficialmente para impartir formación FP y FUNDAE (SSCE0110 · IFCD0210 · IFCD0110).",
+            },
             en: {
                 "status-available": "Available",
-                "profile-title": "Senior IT Technician | Accredited Trainer SSCE0110 · IFCD0210 | Generative AI · MCP · Python · Docker",
+                "profile-title": "IT Trainer & AI Agent Orchestrator · FP Informatics (DAW·DAM·ASIR) + Corporate Training · MCP · LLMs · n8n · SSCE0110 · Barcelona",
                 "project-mcp": "Generic HTTP/SSE bridge to expose any MCP server over the network. Docker + Node.js + CI/CD.",
                 "project-curator": "Content curation pipeline: URL via Telegram → AI summary → Karakeep. Gemini + Groq + Docker.",
-                "mini-bio": "Senior IT technician with 20+ years of hands-on experience in web development, SAP and infrastructure. Officially accredited to deliver FP and FUNDAE training (SSCE0110 · IFCD0210 · IFCD0110). Specialized in Generative AI, MCP agent orchestration and automation with Python, Node.js and Docker. Production projects: MCP-Gateway (HTTP/SSE bridge for cloud AI agents) and Curator (curation pipeline with Gemini + Groq).",            }
+                "project-docence": "Document management automation for VET trainers. Free MVP — no registration, no install. Done in under 60 seconds.",
+                "mini-bio": "Senior IT technician with 20+ years of hands-on experience in the stack I teach — and now also an AI agent systems orchestrator for web development, infrastructure and automation. Officially accredited to deliver VET and FUNDAE training (SSCE0110 · IFCD0210 · IFCD0110).",
+            }
         };
 
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -259,11 +264,10 @@
             });
         });
 
-        // Al cargar, restaurar idioma guardado (si existe)
+        // Al cargar, restaurar idioma guardado
         const savedLang = localStorage.getItem('lang') || 'es';
         currentLang = savedLang;
         langToggle.textContent = savedLang === 'es' ? 'EN' : 'ES';
-        // Aplicar traducciones
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (translations[currentLang] && translations[currentLang][key]) {
